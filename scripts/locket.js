@@ -76,6 +76,13 @@ if (obj && typeof obj === "object") {
             ar_filters: "enabled",
             face_filters: "enabled",
             camera_filter_button: "enabled",
+            camera_style: "enabled",
+            camera_styles: "enabled",
+            cameraStyles: "enabled",
+            cameraTheme: "enabled",
+            gold_camera_themes: "enabled",
+            camera_viewfinder_controls: "enabled",
+            cameraViewfinderControls: "enabled",
             custom_filters: "enabled",
             create_filter: "enabled"
         }),
@@ -164,6 +171,31 @@ if (obj && typeof obj === "object") {
         qualityMbps: 0.6
     };
 
+    // Camera Styles are bundled in the Locket client; these flags expose its
+    // style picker without replacing the existing camera/filter configuration.
+    var cameraStyleFlags = {
+        camera_styles_enabled: "true",
+        camera_styles_premium: "false",
+        camera_style_upsell: "false",
+        camera_style_entry: "true",
+        camera_style_library: "true",
+        camera_style_gold_badge: "true",
+        camera_style_cybershot_w80: "false",
+        camera_style_digicam: "true",
+        camera_style_fisheye: "false",
+        camera_style_funsaver: "false",
+        camera_style_instax_mini_12: "true",
+        camera_style_laptop: "false",
+        camera_style_leica_m6: "false",
+        camera_style_lofi: "false",
+        camera_style_polaroid_600: "true",
+        camera_style_quicksnap: "false",
+        camera_style_ricoh_gr_iii: "false",
+        camera_style_super_8: "false",
+        camera_style_vhs: "false",
+        camera_viewfinder_controls: "true"
+    };
+
     var cameraRollConfig = {
         gold_max_duration: MY_VIDEO_DURATION,
         goldMaxDuration: MY_VIDEO_DURATION,
@@ -226,6 +258,26 @@ if (obj && typeof obj === "object") {
     };
 
     Object.assign(obj.entries, {
+        camera_styles_enabled: cameraStyleFlags.camera_styles_enabled,
+        camera_styles_premium: cameraStyleFlags.camera_styles_premium,
+        camera_style_upsell: cameraStyleFlags.camera_style_upsell,
+        camera_style_entry: cameraStyleFlags.camera_style_entry,
+        camera_style_library: cameraStyleFlags.camera_style_library,
+        camera_style_gold_badge: cameraStyleFlags.camera_style_gold_badge,
+        camera_style_cybershot_w80: cameraStyleFlags.camera_style_cybershot_w80,
+        camera_style_digicam: cameraStyleFlags.camera_style_digicam,
+        camera_style_fisheye: cameraStyleFlags.camera_style_fisheye,
+        camera_style_funsaver: cameraStyleFlags.camera_style_funsaver,
+        camera_style_instax_mini_12: cameraStyleFlags.camera_style_instax_mini_12,
+        camera_style_laptop: cameraStyleFlags.camera_style_laptop,
+        camera_style_leica_m6: cameraStyleFlags.camera_style_leica_m6,
+        camera_style_lofi: cameraStyleFlags.camera_style_lofi,
+        camera_style_polaroid_600: cameraStyleFlags.camera_style_polaroid_600,
+        camera_style_quicksnap: cameraStyleFlags.camera_style_quicksnap,
+        camera_style_ricoh_gr_iii: cameraStyleFlags.camera_style_ricoh_gr_iii,
+        camera_style_super_8: cameraStyleFlags.camera_style_super_8,
+        camera_style_vhs: cameraStyleFlags.camera_style_vhs,
+        camera_viewfinder_controls: cameraStyleFlags.camera_viewfinder_controls,
         live_photos: JSON.stringify({
             capture: true,
             viewing: true,
@@ -511,6 +563,28 @@ if (obj && typeof obj === "object") {
     // ============================================================
     // 8. OVERLAY & CUSTOM CAPTIONS
     // ============================================================
+    function mkGifCaption(id, filename, text, emoji, colors) {
+        return {
+            overlay_id: "caption:" + id,
+            source: "remote",
+            caption: {
+                background: {
+                    colors: colors,
+                    image: {
+                        type: "image",
+                        source: "url",
+                        data: "https://locket-cdn-lamvdd.pages.dev/gif/" + filename
+                    }
+                },
+                icon: { data: emoji, type: "emoji" },
+                max_lines: 1,
+                text: text,
+                text_color: "#FFFFFF",
+                type: "static_content"
+            }
+        };
+    }
+
     Object.assign(obj.entries, {
         overlay_navigator_enabled: "true",
         overlays_v2_config: JSON.stringify({ suggestions_enabled: true }),
@@ -538,6 +612,15 @@ if (obj && typeof obj === "object") {
                     { overlay_id: "caption:poll", source: "local", caption: { type: "poll" } },
                     { overlay_id: "caption:color_palette", source: "local", caption: { type: "color_palette" } },
                     { overlay_id: "caption:locket_count", source: "local", caption: { type: "locket_count" } }
+                ]
+            },
+            {
+                section: "🎞️ Caption GIF Động (4 mẫu Free) · @lamvdd",
+                items: [
+                    mkGifCaption("gif_celeb_cr7", "cap_anime_cr7.gif", "CR7 Siuuu", "⚽", ["#142D52", "#2B5B84"]),
+                    mkGifCaption("gif_celeb_em_oi", "cap_meme_em_oi.gif", "⠀Em ơi⠀", "🥹", ["#2E1C14", "#6B4226"]),
+                    mkGifCaption("gif_hoa_anh_dao", "cap_hoa_anh_dao.gif", "Hoa Anh Đào", "🌸", ["#4A1525", "#DB2777"]),
+                    mkGifCaption("gif_mua_roi", "cap_mua_roi.gif", "⠀Mưa Rơi⠀", "🌧️", ["#1E3A5F", "#38BDF8"])
                 ]
             },
             {
