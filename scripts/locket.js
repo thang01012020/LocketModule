@@ -615,7 +615,7 @@ if (obj && typeof obj === "object") {
                 ]
             },
             {
-                section: "🎞️ Caption GIF Động (4 mẫu Free) · @lamvdd",
+                section: "🎨 Caption GIF Động",
                 items: [
                     mkGifCaption("gif_celeb_cr7", "cap_anime_cr7.gif", "CR7 Siuuu", "⚽", ["#142D52", "#2B5B84"]),
                     mkGifCaption("gif_celeb_em_oi", "cap_meme_em_oi.gif", "⠀Em ơi⠀", "🥹", ["#2E1C14", "#6B4226"]),
